@@ -1,0 +1,24 @@
+Naive Bayes from scratch — Gaussian / Multinomial / Bernoulli
+All scoring in log space; Laplace smoothing alpha=1 where applicable.
+
+== Gaussian NB (iris-like blobs) ==
+test accuracy: 0.9667 (90 samples)
+confusion matrix (rows=actual, cols=predicted):
+  class0   [36 0 0]  precision 1.000 recall 1.000
+  class1   [0 26 1]  precision 0.929 recall 0.963
+  class2   [0 2 25]  precision 0.962 recall 0.926
+probe [5 3.4 1.5 0.2] -> class 0, posterior [1.000 0.000 0.000]
+
+== Multinomial NB (spam/ham word counts) ==
+test accuracy: 0.9833 (120 samples)
+confusion matrix (rows=actual, cols=predicted):
+  ham      [67 0]  precision 0.971 recall 1.000
+  spam     [2 51]  precision 1.000 recall 0.962
+
+== Bernoulli NB (word presence) ==
+test accuracy: 0.9333 (120 samples)
+confusion matrix (rows=actual, cols=predicted):
+  ham      [63 4]  precision 0.940 recall 0.940
+  spam     [4 49]  precision 0.925 recall 0.925
+
+doc {free:2 win:1 cash:1 click:1} -> multinomial class 1 posterior [0.000 1.000]
